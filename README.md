@@ -1,10 +1,10 @@
 # FRAME camera collection
 
-[Explore FRAME](https://frame-cameras.shivam-3127.chatgpt.site/) · [Shop](https://frame-cameras.shivam-3127.chatgpt.site/#/shop) · [Photo journal](https://frame-cameras.shivam-3127.chatgpt.site/#/journal) · [Build checks](https://github.com/jatindevz/frame-cameras/actions/workflows/storefront.yml)
+[Explore FRAME](https://frame-cameras.vercel.app/) · [Shop](https://frame-cameras.vercel.app/#/shop) · [Photo journal](https://frame-cameras.vercel.app/#/journal) · [Build checks](https://github.com/jatindevz/frame-cameras/actions/workflows/storefront.yml)
 
 Turn three cameras in 3D, follow the filmstrip through an instant print and explore the inside of a lens. Try a photograph in the virtual viewfinder and take home a JPEG.
 
-[![The Riviera viewed from an orange roadster](public/media/riviera.webp)](https://frame-cameras.shivam-3127.chatgpt.site/#viewfinder)
+[![The Riviera viewed from an orange roadster](public/media/riviera.webp)](https://frame-cameras.vercel.app/#viewfinder)
 
 Scroll one screen at a time or click the next arrow to see the film roll and instant print. Choose **Inside** and then **Through the lens** for the viewfinder reveal. The collection, stories, comparison and bag can also be opened directly.
 
@@ -19,7 +19,7 @@ npm ci
 npm start
 ```
 
-Open [the local preview](http://127.0.0.1:5179/). After edits, run `npm run build` again and refresh the page. Serve the generated `dist/` directory on any static host. GitHub Actions runs the checks and archives the build on pushes to main.
+Open [the local preview](http://127.0.0.1:5179/). After edits, run `npm run build` again and refresh the page. Serve the generated `dist/` directory on any static host. GitHub Actions runs the checks and archives the build on pushes to `main`. Vercel independently runs `npm run check` on the same branch and publishes `dist/` after the checks pass.
 
 ## Explore
 

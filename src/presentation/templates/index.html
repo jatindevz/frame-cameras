@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#130305">
+<title>FRAME — Cameras, stories & studio</title>
+<meta name="description" content="Turn three cameras in 3D. Explore an analog rangefinder, a yellow instant camera and a full-frame digital camera. Compose a photograph in the interactive viewfinder.">
+<link rel="preload" href="media/red.webp" as="image">
+<link rel="preload" href="lib/italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="lib/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="lib/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/analog.webp" as="image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="frame.css">
+<link rel="stylesheet" href="collection.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8A5.5 5.5 0 0 1 12 5 5.5 5.5 0 0 1 22 8C22 14 15 18 12 21Z"/></symbol>
+ <symbol id="iris" viewBox="0 0 40 40"><g stroke="none" fill="currentColor"><path d="M20.64 1.01A19 19 0 0 1 36.1 9.9H15.5Z" transform="rotate(0 20 20)"/><path d="M20.64 1.01A19 19 0 0 1 36.1 9.9H15.5Z" transform="rotate(60 20 20)"/><path d="M20.64 1.01A19 19 0 0 1 36.1 9.9H15.5Z" transform="rotate(120 20 20)"/><path d="M20.64 1.01A19 19 0 0 1 36.1 9.9H15.5Z" transform="rotate(180 20 20)"/><path d="M20.64 1.01A19 19 0 0 1 36.1 9.9H15.5Z" transform="rotate(240 20 20)"/><path d="M20.64 1.01A19 19 0 0 1 36.1 9.9H15.5Z" transform="rotate(300 20 20)"/></g></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v20m-6-6 6 6 6-6"/></symbol>
+ <symbol id="bag" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8.5 9V6a3.5 3.5 0 1 1 7 0v3"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12M10 3v18m4-13v8m4-11v14m4-9v4"/></symbol>
+ <symbol id="orbit" viewBox="0 0 32 24"><ellipse cx="16" cy="12" rx="14" ry="6" transform="rotate(-15 16 12)"/><circle cx="16" cy="12" r="2" fill="currentColor"/></symbol>
+ <symbol id="mouse" viewBox="0 0 20 26"><rect x="3" y="1" width="14" height="24" rx="7"/><path d="M10 7v5"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+ <symbol id="tick" viewBox="0 0 24 24"><path d="m4 13 5 5L21 6"/></symbol>
+</svg>
+<a href="#models" class="skip">Skip to camera comparison</a>
+<header>
+ <a href="#collection" class="brand" aria-label="Frame home"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#iris"/></svg>FRAME</a>
+ <nav aria-label="Main navigation" id="links">
+  <a href="#collection" aria-current="true">Cameras</a>
+  <a href="#inside">Inside</a>
+  <a href="#viewfinder">Viewfinder</a>
+  <a href="#/journal">Journal</a>
+  <a href="#/shop">Shop</a>
+  <a class="compact-link" href="#models">Compare</a>
+  <a class="compact-link" href="#/saved">Saved cameras &amp; photos</a>
+ </nav>
+ <div class="actions">
+  <a class="mini-shop" href="#/shop">Shop</a>
+  <button id="motion" role="switch" aria-checked="true" aria-label="Smooth motion" title="Smooth motion"><span>Motion</span><svg viewBox="0 0 24 24"><path d="M3 7h7M1 12h7m-5 5h7"/><circle cx="15.5" cy="12" r="6.5"/></svg></button>
+  <button id="audio" aria-label="Shutter sound" aria-pressed="false" title="Turn shutter sound on"><svg><use href="#wave"/></svg><span class="sr">Sound off</span></button>
+  <a href="#/saved" id="saved-link" aria-label="Saved cameras and photos" title="Saved cameras and photos"><svg><use href="#heart"/></svg></a>
+  <button id="open-bag"><svg><use href="#bag"/></svg><span>Bag</span> (<span id="count">0</span>)</button>
+  <button id="toggle" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+ </div>
+</header>
+<main>
+ <h1 class="sr">FRAME. Analog, instant and digital cameras</h1>
+ <div id="collection">
+  <div id="inside" aria-hidden="true"></div>
+  <div id="stage">
+   <div class="sets" aria-hidden="true">
+    <img class="set" src="media/red.webp" alt="" fetchpriority="high">
+    <img class="set" src="media/gold.webp" alt="">
+    <img class="set" src="media/blue.webp" alt="">
+   </div>
+   <img hidden src="media/roll.webp" id="negatives" alt="">
+   <div class="ink" aria-hidden="true"></div>
+   <div id="fallback" aria-hidden="true"><img src="media/analog.webp" alt="" fetchpriority="high"><img src="media/instant.webp" alt=""><img src="media/digital.webp" alt=""><img id="separated" src="media/exploded.webp" alt=""></div>
+   <canvas id="scene" aria-hidden="true"></canvas>
+   <div id="ribbon" aria-hidden="true"></div>
+   <div class="prints" aria-hidden="true"><div class="print-card"><div></div></div><div class="print-card"><div></div></div><div class="print-card"><div></div></div></div>
+   <div class="film-title mono" aria-hidden="true">Riviera &nbsp; / &nbsp; Roll 01</div>
+   <div class="title-print" aria-hidden="true"><em>Golden hour</em><span class="mono">Amalfi &nbsp; / &nbsp; Instant film</span></div>
+   <div id="handle" tabindex="0" role="group" aria-label="Drag to rotate the camera, or use the arrow keys. Press Home to reset."></div>
+   <section class="collection-ui" aria-label="Camera collection">
+    <div class="caption">
+     <div class="story">
+      <div class="mono eyebrow"><span id="name">Frame 01</span><i></i><span id="category">35mm film</span></div>
+      <h2 aria-live="polite" aria-atomic="true"><span id="title">Analog</span> <em id="subtitle">Allure</em></h2>
+      <p id="description">A silver rangefinder with a 35mm f/2 lens and full manual control.</p>
+     </div>
+     <button class="pill" id="details">Explore Frame 01 <svg><use href="#arrow"/></svg></button>
+    </div>
+    <div class="controls">
+     <button id="scroll"><svg><use href="#down"/></svg>Scroll to explore</button>
+     <div class="selector">
+      <button class="direction" id="prev" aria-label="Previous camera"><svg><use href="#arrow"/></svg></button>
+      <div class="frames" role="group" aria-label="Choose camera">
+       <button data-pick="0" aria-label="Frame 01, analog" aria-pressed="true"><img src="media/analog-sm.webp" alt=""></button>
+       <button data-pick="1" aria-label="Frame 02, instant" aria-pressed="false"><img src="media/instant-sm.webp" alt=""></button>
+       <button data-pick="2" aria-label="Frame 03, digital" aria-pressed="false"><img src="media/digital-sm.webp" alt=""></button>
+      </div>
+      <button class="direction" id="next" aria-label="Next camera"><svg><use href="#arrow"/></svg></button>
+     </div>
+     <button id="reset" title="Reset camera angle"><svg viewBox="0 0 32 24"><use href="#orbit"/></svg><span>Drag to rotate</span></button>
+    </div>
+   </section>
+   <section class="construction" inert aria-label="Lens construction">
+    <div class="mono eyebrow">Frame 03 &nbsp; / &nbsp; Inside the lens</div>
+    <h2>In <em>focus</em></h2>
+    <div class="part" aria-live="polite"><h3>Camera body</h3><p></p></div>
+    <div class="steps" role="group" aria-label="Inspect a camera component"></div>
+   </section>
+   <div class="inside-tools" inert><span class="mono" id="inside-name">Frame 03</span><button id="enter">Through the lens <svg><use href="#arrow"/></svg></button><button id="rebuild"><svg viewBox="0 0 32 24"><use href="#orbit"/></svg>Reset angle</button></div>
+   <div class="portal" aria-hidden="true"><div></div></div>
+ <section id="finder-panel" inert>
+  <div class="finder-copy">
+   <div class="finder-scenes"><button id="location-prev" class="turn" aria-label="Previous location"><svg><use href="#arrow"/></svg></button><span class="mono" id="destination">01 / 03</span><button id="location-next" class="turn" aria-label="Next location"><svg><use href="#arrow"/></svg></button></div>
+   <h2 aria-live="polite" id="finder-title">The <em>Riviera</em></h2>
+   <p>Drag to compose your photograph, then press the shutter.</p>
+   <div class="lengths" role="group" aria-label="Focal length">
+    <button data-lens="24" aria-pressed="true">24 mm</button><button data-lens="35" aria-pressed="false">35 mm</button><button data-lens="50" aria-pressed="false">50 mm</button>
+   </div>
+  </div>
+  <div class="finder-camera">
+   <div class="finder-screen">
+    <img alt="An orange roadster on a sunlit coastal road by the Mediterranean" loading="eager" src="media/riviera.webp" id="coast" draggable="false">
+    <div class="focus-grid"></div><div class="reticle"></div>
+    <div id="pan" role="group" tabindex="0" aria-label="Viewfinder. Drag or use arrow keys to pan. Press Enter to shoot."></div>
+    <div class="camera-readout mono"><span id="length">24 mm</span><span>1/500</span><span>F 2.8</span><span>ISO 100</span></div>
+   </div>
+   <div class="shutter-bar"><button class="switch-look" id="look" aria-label="Change film look" title="Change film look">Natural</button><button id="shoot" aria-label="Take photograph"><i></i></button><a href="#/saved" class="roll-link">My roll</a></div>
+  </div>
+ </section>
+
+  </div>
+  <div id="viewfinder" aria-hidden="true"></div>
+ </div>
+ <section id="journal-home" aria-labelledby="journal-title">
+  <div class="spread-head"><div><div class="eyebrow mono">From the journal</div><h2 id="journal-title">Field <em>notes</em></h2></div><a href="#/journal" class="underline">All stories <svg><use href="#arrow"/></svg></a></div>
+  <div class="journal-tiles"></div>
+ </section>
+ <section id="models">
+  <div class="mono eyebrow">Compare cameras</div>
+  <div class="spread-head"><h2>Choose your <em>Frame</em></h2><a href="#/shop" class="underline">Shop cameras <svg><use href="#arrow"/></svg></a></div>
+  <div class="compare"></div>
+  <p class="fine">Concept cameras with sample prices and specifications. The viewfinder uses simulated scenes.</p>
+ </section>
+</main>
+<footer>
+ <a class="brand" href="#collection" aria-label="Frame home"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#iris"/></svg>FRAME</a>
+ <div class="footlinks"><a href="#/shop">Shop</a><a href="#/journal">Journal</a><a href="#/saved">Saved</a><a href="#/guide">Camera guide</a></div><a href="#collection">Back to top</a>
+</footer>
+<div id="pages" hidden tabindex="-1" role="main"></div>
+<div id="notice" role="status"></div>
+<dialog id="image-pop" aria-label="Photo viewer"><button aria-label="Close viewer" class="close"><svg><use href="#cross"/></svg></button><div class="pop-content"></div></dialog>
+<dialog id="print" aria-label="Your photograph">
+ <button aria-label="Close photograph" class="close"><svg><use href="#cross"/></svg></button>
+ <div class="photo"><canvas width="1500" height="1000"></canvas><div class="between"><strong><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#iris"/></svg>FRAME</strong><span class="mono"></span></div></div>
+ <div class="print-actions"><button id="retake">Retake</button><button id="keep">Keep in roll</button><a class="pill" download="FRAME.jpg">Download</a></div>
+</dialog>
+<script type="module" src="main.js"></script>
+</body></html>
